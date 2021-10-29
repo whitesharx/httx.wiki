@@ -9,3 +9,5 @@ Examples
 ## StreamingAssets URLs support
 
 ## ETag/If-None-Match
+
+## Custom mapper, NewtonsoftJson mapper
