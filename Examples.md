@@ -1,8 +1,8 @@
 Examples
 
-## Content length request
+### Content length request
 
-## Get only status code
+### Get only status code
 
 ## Hooks and how to get access to raw request and response
 
