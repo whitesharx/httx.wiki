@@ -1,5 +1,3 @@
-Examples
-
 ## Easily get Content-Length of request
 
 ```csharp
@@ -32,6 +30,11 @@ var request = new As<string>(new Get(new Hook<UnityWebRequest>(new Text(url), ca
 ## How to load content from StreamingAssets folder
 
 ```csharp
+// Httx internally supports assets:// prefix. Just compose URL starting
+// with this prefix and path to file you want to load. For example, let's load
+// a file that places at StreamingAssets/tests/content.json.
+var url = "assets://tests/content.json"
+var model = await new As<JsonResponseModel>(new Get(new Json(url)));
 ```
 
 ## Basic example for ETag/If-None-Match strategy
