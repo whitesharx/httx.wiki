@@ -40,7 +40,47 @@ var model = await new As<JsonResponseModel>(new Get(new Json(url)));
 ## Basic example for ETag/If-None-Match strategy
 
 ```csharp
+public class InNoneMatchExampleBehaviour : MonoBehaviour {
+  private const int Version = 1;
+
+  // You need come kind of storage to store ETag
+  // values for content.
+  private string tagStorage = string.Empty;
+
+  [UsedImplicitly]
+  private void Awake() {
+    Context.InitializeDefault(Version, OnContextReady);
+  }
+
+  private async void OnContextReady() {
+    const string url = "https://some-etagged-content/for-example-any-s3-file.txt";
+
+    // First request always fires to network and checks if there's new
+    // content based on ETag value.
+    var freshResult = await GetCachedContentAsync(url);
+
+    // If tag is not modified since first request by server, it's simply
+    // returns cached data.
+    var cachedResult = await GetCachedContentAsync(url);
+  }
+
+  private async Task<string> GetCachedContentAsync(string url) {
+    try {
+      // If you set Condition() object for request, it will always skips initial
+      // cache "read hit" and fires network request to server. Based on ETag value
+      // server decides to return to you data in response or return NotModified.
+      return await new Text(url)
+          .Get()
+          .Match(new Condition(If.NoneMatch, tagStorage, eTag => { tagStorage = eTag; }))
+          .Cache(Storage.Disk)
+          .As<string>();
+    } catch (NotModifiedException) {
+      // If server returns NotModified, simply get your content from cache.
+      return await new Text(url)
+          .Get()
+          .Cache(Storage.Disk)
+          .As<string>();
+    }
+  }
+}
 ```
-
-
-## Custom mapper, NewtonsoftJson mapper
