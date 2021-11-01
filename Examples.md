@@ -37,7 +37,7 @@ var url = "assets://tests/content.json"
 var model = await new As<JsonResponseModel>(new Get(new Json(url)));
 ```
 
-## Basic example for ETag/If-None-Match strategy
+## Basic example for ETag and If-None-Match strategy
 
 ```csharp
 public class InNoneMatchExampleBehaviour : MonoBehaviour {
